@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ca">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Temps d'Estudi</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="popup.css" />
+	</head>
+	<body>
+		<main class="popup">
+			<header class="hero">
+				<h1>Temps d'Estudi</h1>
+				<p>
+					Estudia amb concentracio, organitzacio i sense distraccions, fes
+					primer una tasca i despres una altra.
+				</p>
+			</header>
+
+			<section class="task-input">
+				<label class="sr-only" for="taskInput">Afegeix una tasca</label>
+				<input id="taskInput" type="text" placeholder="Afegeix una tasca" />
+				<button id="addTaskButton" class="icon-button" type="button" aria-label="Afegir tasca">
+					<span aria-hidden="true">+</span>
+				</button>
+			</section>
+
+			<section class="task-list" aria-live="polite">
+				<p id="emptyState" class="empty">Afegeix una tasca per començar.</p>
+				<ul id="tasks"></ul>
+			</section>
+		</main>
+
+		<section id="sessionOverlay" class="overlay" aria-hidden="true">
+			<div class="overlay-card">
+				<div class="overlay-header">
+					<button id="closeOverlay" class="text-button" type="button" aria-label="Tancar"></button>
+					<h2 id="overlayTitle"></h2>
+				</div>
+
+				<div class="timer-block">
+					<div id="timerDisplay" class="timer">30:00</div>
+					<select id="minuteSelect" class="minute-select" aria-label="Minuts"></select>
+				</div>
+
+				<button id="primaryAction" class="primary" type="button">
+					<span id="primaryIcon" class="icon primary-icon" aria-hidden="true"></span>
+					<span id="primaryLabel">Inicia</span>
+				</button>
+
+				<div class="progress">
+					<div id="progressFill"></div>
+				</div>
+
+				<p id="completionMessage" class="completion">Sessio completada.</p>
+			</div>
+		</section>
+
+		<section id="finishDialog" class="dialog" aria-hidden="true" role="dialog" aria-modal="true">
+			<div class="dialog-card">
+				<div class="dialog-header">
+					<h3 id="dialogTitle"></h3>
+					<button id="resumeDialog" class="text-button" type="button" aria-label="Reprendre">×</button>
+				</div>
+				<div class="dialog-actions">
+					<button id="completeTask" class="primary" type="button">Fet!</button>
+					<button id="abandonTask" class="secondary" type="button">Abandonar...</button>
+				</div>
+			</div>
+		</section>
+
+		<script src="popup.js"></script>
+	</body>
+</html>

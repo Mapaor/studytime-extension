@@ -1,0 +1,18 @@
+{
+	"manifest_version": 2,
+	"name": "Study Time",
+	"version": "1.0.0",
+	"description": "Focus tasks with a study timer.",
+	"icons": {
+		"48": "icon48.png"
+	},
+	"permissions": ["storage", "alarms"],
+	"background": {
+		"page": "background.html",
+		"persistent": true
+	},
+	"browser_action": {
+		"default_title": "Study Time",
+		"default_popup": "popup.html"
+	}
+}
